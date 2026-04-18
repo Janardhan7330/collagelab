@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment Lab Viewer | Offline Collection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar: Experiment List -->
+    <aside>
+        <div class="sidebar-header">
+            <h2>EXPERIMENT LAB</h2>
+        </div>
+        <ul id="expList" class="experiment-list">
+            <!-- Dynamic Items Injected Here -->
+        </ul>
+    </aside>
+
+    <!-- Main Panel: Code Viewer -->
+    <main>
+        <header>
+            <h1 id="selectedTitle">Selecting...</h1>
+            <div class="top-actions">
+                <button class="btn-copy" onclick="copyCode()">Copy Code</button>
+            </div>
+        </header>
+
+        <section class="code-container">
+            <pre><code id="codeDisplay">// Code will appear here</code></pre>
+        </section>
+    </main>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

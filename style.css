@@ -1,0 +1,168 @@
+/* style.css - Experiment Lab Viewer */
+:root {
+    --bg-main: #0a0c10;
+    --bg-sidebar: #12151a;
+    --text-primary: #e6edf3;
+    --text-secondary: #7d8590;
+    --accent: #2f81f7;
+    --border: #30363d;
+    --hover: #1c2128;
+    --code-bg: #0d1117;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+}
+
+/* Sidebar */
+aside {
+    width: 280px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(47, 129, 247, 0.1), transparent);
+}
+
+.sidebar-header h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+.experiment-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding: 10px 0;
+}
+
+.experiment-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.experiment-item:hover {
+    background-color: var(--hover);
+    color: var(--text-primary);
+}
+
+.experiment-item.active {
+    background-color: rgba(47, 129, 247, 0.1);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 600;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    padding: 1rem 2rem;
+    height: 70px;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#selectedTitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.top-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-copy {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn-copy:hover {
+    filter: brightness(1.1);
+}
+
+.btn-copy:active {
+    transform: scale(0.98);
+}
+
+/* Code Area */
+.code-container {
+    flex: 1;
+    padding: 2rem;
+    overflow: auto;
+    background-color: var(--code-bg);
+}
+
+pre {
+    color: #abb2bf;
+    line-height: 1.6;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.95rem;
+    tab-size: 4;
+}
+
+code {
+    font-family: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    aside { width: 220px; }
+}
